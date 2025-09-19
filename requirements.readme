@@ -1,0 +1,62 @@
+A.  Create your subgroup and project by logging into GitLab using the web link provided and using the “GitLab How-To” web
+ link, and do the following:
+●  Clone the project to the IDE.
+●  Commit with a message and push when you complete each of the tasks listed below (e.g., parts B to E).
+Note: You may commit and push whenever you want to back up your changes, even if a task is not complete.
+
+●  Submit a copy of the GitLab repository URL and a copy of the repository branch history retrieved from your repository, 
+which must include the commit messages and dates.
+ 
+
+Note: Wait until you have completed all the following prompts before you create your copy of the repository branch history.
+B.  Design and develop a fully functional full stack (mobile or web) software product that addresses your identified
+business problem or organizational need. Include each of the following attributes, as they are the minimum required
+elements for the application:
+
+
+    1. ●  code including inheritance, polymorphism, and encapsulation
+    2. ●  search functionality with multiple row results and displays
+    3. ●  a database component with the functionality to securely add, modify, and delete the data
+    4. ●  ability to generate reports with multiple columns, multiple rows, date-time stamps, and title
+    5. ●  validation functionality
+    6. ●  industry-appropriate security features
+    7. ●  design elements that make the application scalable
+
+    
+    8. ●  a user-friendly, functional GUI
+
+
+
+C.  Create each of the following forms of documentation for the software product you have developed:
+
+    1. ●  a design document including a class diagram and design diagram
+    2. ●  link to where the web app is hosted with HTML code (if applicable)
+    3. ●  link to the GitLab repository of the code indicating the version included in this submission
+    4. ●  user guide for setting up and running the application for maintenance purposes
+    5. ●  user guide for running the application from a user perspective
+
+
+D.  Explain how the software product was tested, including the following:
+
+    1. ●  a test plan for a unit test, including screenshots
+    2. ●  unit test scripts
+    3. ●  the results of the unit tests based on the provided test plan, including screenshots
+    4. ●  summaries of changes resulting from completed tests
+
+
+E.  Provide a Panopto video recording that includes a demonstration of the functionality of the software application and a summary of the tool or tools used.
+
+
+Note: For instructions on how to access and use Panopto, use the "Panopto How-To Videos" web link provided below. To access Panopto's website,
+navigate to the web link titled "Panopto Access" and then choose to log in using the “WGU” option. If prompted, log in using your WGU student
+ portal credentials, and then it will forward you to Panopto’s website.
+
+To submit your recording, upload it to the Panopto drop box titled Software Engineering Capstone EQN1 | D424 (Student Creators).” Once the recording has
+ been uploaded and processed in Panopto's system, retrieve the URL of the recording from Panopto and copy and paste it into the Links option.
+ Upload the remaining task requirements using the Attachments option.
+
+
+F.  Acknowledge sources, using in-text citations and references, for content that is quoted, paraphrased, or summarized.
+
+
+G.  Demonstrate professional communication in the content and presentation of your submission.
