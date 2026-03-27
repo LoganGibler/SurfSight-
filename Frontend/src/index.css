@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ocean-950: #020d17;
+  --color-ocean-900: #0a1929;
+  --color-ocean-800: #0d2137;
+  --color-ocean-700: #0d3158;
+  --color-wave-600: #0369a1;
+  --color-wave-500: #0891b2;
+  --color-wave-400: #22d3ee;
+  --color-foam-100: #f0f9ff;
+  --color-sand-100: #fef9f0;
+  --color-sand-200: #fef3c7;
+}
+
+body {
+  background-color: #0a1929;
+}

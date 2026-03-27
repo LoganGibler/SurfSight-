@@ -12,14 +12,30 @@ type SideNavProps = {
   setLoginFormActive: React.Dispatch<React.SetStateAction<boolean>>;
   isLoggedIn?: boolean;
   onLogout?: () => Promise<void> | void;
-
-  /** NEW: needed to create a favorite */
   userId?: number | null;
   picked?: LatLon;
-
-  /** OPTIONAL: parent can refresh favorites list or show a toast */
   onFavorited?: (fav: FavoriteDto) => void;
 };
+
+const NavBtn: React.FC<{
+  label: string;
+  title: string;
+  onClick: () => void;
+  disabled?: boolean;
+  children: React.ReactNode;
+}> = ({ label, title, onClick, disabled, children }) => (
+  <button
+    type="button"
+    aria-label={label}
+    title={title}
+    onClick={onClick}
+    disabled={disabled}
+    className="group flex flex-col items-center gap-0.5 my-2 rounded-xl p-2 text-cyan-300 hover:text-white hover:bg-cyan-800/40 disabled:opacity-40 transition-colors"
+  >
+    <span className="text-[20px]">{children}</span>
+    <span className="text-[9px] uppercase tracking-widest text-cyan-500 group-hover:text-cyan-300 leading-none">{label}</span>
+  </button>
+);
 
 const SideNav: React.FC<SideNavProps> = ({
   setLoginFormActive,
@@ -43,32 +59,18 @@ const SideNav: React.FC<SideNavProps> = ({
   };
 
   const handleFavoriteClick = async () => {
-    if (!isLoggedIn) {
-      setLoginFormActive(true);
-      return;
-    }
-    if (!userId) {
-      setLoginFormActive(true);
-      return;
-    }
-    if (!picked) {
-      alert("Pick a location on the map first.");
-      return;
-    }
+    if (!isLoggedIn) { setLoginFormActive(true); return; }
+    if (!userId) { setLoginFormActive(true); return; }
+    if (!picked) { alert("Pick a location on the map first."); return; }
 
     const beachName = window.prompt("*Enter beach name here*")?.trim();
     if (!beachName) return;
 
     try {
       setSaving(true);
-      const fav = await createFavorite({
-        userId,
-        beachName,
-        latitude: picked.lat,
-        longitude: picked.lon,
-      });
+      const fav = await createFavorite({ userId, beachName, latitude: picked.lat, longitude: picked.lon });
       onFavorited?.(fav);
-      alert(`Saved “${fav.beachName}”.`);
+      alert(`Saved "${fav.beachName}".`);
     } catch (e: any) {
       alert(e?.message || "Failed to save favorite.");
     } finally {
@@ -77,50 +79,25 @@ const SideNav: React.FC<SideNavProps> = ({
   };
 
   return (
-    <nav className="fixed top-10 left-0 z-40 flex flex-col h-screen bg-stone-100 text-black py-1 px-0.5 sm:py-3 sm:px-3">
-      <div className="flex flex-col justify-center items-center">
+    <nav className="fixed top-10 left-0 z-40 flex flex-col h-screen bg-gradient-to-b from-slate-900 to-cyan-950 border-r border-cyan-900/40 py-3 px-1 shadow-xl">
+      <div className="flex flex-col items-center">
         {isLoggedIn && userId ? (
-          <button
-            type="button"
-            aria-label="Log out"
-            title="Log out"
-            className="my-3 rounded p-1 hover:bg-stone-200 disabled:opacity-60"
-            onClick={handleLogout}
-            disabled={loggingOut}
-          >
-            <TbLogout2 className="text-[20px] text-black" />
-          </button>
+          <NavBtn label="Logout" title="Log out" onClick={handleLogout} disabled={loggingOut}>
+            <TbLogout2 />
+          </NavBtn>
         ) : (
-          <button
-            type="button"
-            aria-label="Sign in"
-            title="Sign in"
-            className="my-3 rounded p-1 hover:bg-stone-200"
-            onClick={() => setLoginFormActive(true)}
-          >
-            <CgProfile className="text-[20px] text-black" />
-          </button>
+          <NavBtn label="Sign in" title="Sign in" onClick={() => setLoginFormActive(true)}>
+            <CgProfile />
+          </NavBtn>
         )}
 
-        <button
-          type="button"
-          aria-label="Favorite current beach"
-          title={isLoggedIn ? "Favorite current beach" : "Sign in to favorite"}
-          className="my-3 rounded p-1 hover:bg-stone-200 disabled:opacity-60"
-          onClick={handleFavoriteClick}
-          disabled={saving}
-        >
-          <FaRegHeart className="text-[20px] text-black" />
-        </button>
+        <NavBtn label="Save" title={isLoggedIn ? "Favorite current beach" : "Sign in to favorite"} onClick={handleFavoriteClick} disabled={saving}>
+          <FaRegHeart />
+        </NavBtn>
 
-         <button
-          type="button"
-          aria-label="Download CSV report"
-          className="my-3 rounded p-1 hover:bg-stone-200 disabled:opacity-60"
-          onClick={() => picked && downloadOverviewCsv(picked.lat, picked.lon, 24)}
-        >
-          <AiOutlineCloudDownload className="text-[20px] text-black" />
-        </button>
+        <NavBtn label="Export" title="Download CSV report" onClick={() => picked && downloadOverviewCsv(picked.lat, picked.lon, 24)}>
+          <AiOutlineCloudDownload />
+        </NavBtn>
       </div>
     </nav>
   );

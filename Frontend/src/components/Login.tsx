@@ -63,9 +63,12 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
     }
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2.5 text-slate-100 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-600 transition-all disabled:opacity-50 text-sm";
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
@@ -74,11 +77,11 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
     >
       <div
         ref={panelRef}
-        className="w-full max-w-md rounded-2xl bg-stone-100 p-6 shadow-xl relative animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-md rounded-2xl bg-slate-900 border border-cyan-900/50 p-6 shadow-2xl shadow-black/60 relative animate-in fade-in zoom-in-95 duration-150"
       >
         <button
           aria-label="Close login"
-          className="absolute right-3 top-3 rounded-md p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-200"
+          className="absolute right-3 top-3 rounded-lg p-1.5 text-slate-500 hover:text-slate-200 hover:bg-slate-800 transition-colors"
           onClick={() => setLoginFormActive(false)}
           disabled={submitting}
         >
@@ -86,10 +89,11 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
         </button>
 
         <div className="mb-6 text-center">
-          <h2 className="mb-1 text-2xl font-semibold">
-            {mode === "login" ? "Sign in" : "Register"}
+          <div className="text-2xl mb-1">🌊</div>
+          <h2 className="mb-1 text-2xl font-bold text-slate-100">
+            {mode === "login" ? "Sign in" : "Create account"}
           </h2>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-slate-500">
             {mode === "login"
               ? "Welcome back — enter your credentials."
               : "Welcome to SurfSight — create your account."}
@@ -98,7 +102,7 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-400 uppercase tracking-wide">
               Email
             </label>
             <input
@@ -106,7 +110,7 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:ring focus:ring-blue-300"
+              className={inputClass}
               placeholder="you@example.com"
               autoComplete="email"
               disabled={submitting}
@@ -114,7 +118,7 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-400 uppercase tracking-wide">
               Password
             </label>
             <input
@@ -122,7 +126,7 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:ring focus:ring-blue-300"
+              className={inputClass}
               placeholder="••••••••"
               autoComplete={
                 mode === "login" ? "current-password" : "new-password"
@@ -133,7 +137,7 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
 
           {mode === "register" && (
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-xs font-medium text-slate-400 uppercase tracking-wide">
                 Display name
               </label>
               <input
@@ -141,7 +145,7 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
                 required
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:ring focus:ring-blue-300"
+                className={inputClass}
                 placeholder="Jane Doe"
                 autoComplete="name"
                 disabled={submitting}
@@ -149,11 +153,15 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
             </div>
           )}
 
-          {error && <div className="text-sm text-red-600">{error}</div>}
+          {error && (
+            <div className="text-sm text-red-400 bg-red-900/20 border border-red-800/40 rounded-xl px-3 py-2">
+              {error}
+            </div>
+          )}
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-600 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+            className="w-full rounded-xl bg-cyan-600 py-2.5 font-semibold text-white hover:bg-cyan-500 disabled:opacity-50 transition-colors shadow-lg shadow-cyan-900/30"
             disabled={submitting}
           >
             {submitting
@@ -169,16 +177,16 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
             {mode === "login" ? (
               <button
                 type="button"
-                className="text-xs text-blue-600 hover:underline"
+                className="text-xs text-cyan-500 hover:text-cyan-300 hover:underline transition-colors"
                 onClick={() => setMode("register")}
                 disabled={submitting}
               >
-                Don’t have an account?
+                Don't have an account?
               </button>
             ) : (
               <button
                 type="button"
-                className="text-xs text-blue-600 hover:underline"
+                className="text-xs text-cyan-500 hover:text-cyan-300 hover:underline transition-colors"
                 onClick={() => setMode("login")}
                 disabled={submitting}
               >
@@ -187,7 +195,7 @@ const Login: React.FC<LoginProps> = ({ setLoginFormActive, onAuth }) => {
             )}
           </div>
 
-          <div className="pt-1 text-center text-xs text-gray-500">
+          <div className="pt-1 text-center text-xs text-slate-600">
             By continuing, you agree to our Terms & Privacy.
           </div>
         </form>
