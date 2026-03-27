@@ -21,25 +21,28 @@ const NavigationBar: React.FC<Props> = ({
   };
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 flex pl-[1rem] py-[0.5rem] bg-zinc-800 text-white">
-      <div className="flex grow items-start">
-        <img src={logo} alt="Logo" className="h-7 w-7 mr-2" />
-        <h1 className="font-bold text-[20px] mt-[2px]">SurfSight</h1>
+    <div className="fixed top-0 left-0 right-0 z-50 flex pl-4 py-2.5 bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-900 text-white border-b border-cyan-900/50 shadow-lg shadow-black/40">
+      <div className="flex grow items-center">
+        <img
+          src={logo}
+          alt="Logo"
+          className="h-7 w-7 mr-2 drop-shadow-[0_0_6px_rgba(34,211,238,0.6)]"
+        />
+        <h1 className="font-bold text-[20px] text-cyan-100 tracking-wide">
+          SurfSight
+        </h1>
 
-        {/* Search wrapper is relative so results can be absolute under it */}
-        <form onSubmit={submit} className="flex grow justify-end pr-[1rem]">
-          <div className="relative w-full max-w-md ml-[2rem]">
-            <div className="flex border mt-[3px] bg-stone-100 border-white rounded-[5px] overflow-hidden">
-              <div className="flex bg-stone-100 py-[2px] px-[5px] items-center w-full">
-                <IoMdSearch className="text-zinc-800 text-[20px]" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Search beaches, counties, states, or 'lat,lon'"
-                  className="ml-1 text-[14px] mt- text-black bg-stone-100 outline-none w-full"
-                />
-              </div>
+        <form onSubmit={submit} className="flex grow justify-end pr-4">
+          <div className="relative w-full max-w-md ml-6">
+            <div className="flex items-center bg-slate-800/80 border border-cyan-800/60 rounded-full overflow-hidden px-3 py-1.5 focus-within:border-cyan-500 focus-within:ring-1 focus-within:ring-cyan-500/40 transition-all">
+              <IoMdSearch className="text-cyan-400 text-[18px] shrink-0" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search beaches, counties, states, or 'lat,lon'"
+                className="ml-2 text-[13px] text-slate-100 bg-transparent outline-none w-full placeholder:text-slate-500"
+              />
             </div>
             {resultsPanel}
           </div>

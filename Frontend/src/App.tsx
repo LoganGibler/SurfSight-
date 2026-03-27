@@ -142,7 +142,7 @@ function App() {
         <Map onSelect={handleMapSelect} selected={picked} />
       </div>
 
-      <div className="flex flex-col ml-[2rem] pt-2 bg-zinc-800 text-white px-3 shadow-lg lg:hidden">
+      <div className="flex flex-col ml-[2rem] pt-2 bg-slate-900 text-white px-3 lg:hidden">
         <div>
           <div className="hidden lg:flex">
             <DefaultBeaches
@@ -176,7 +176,7 @@ function App() {
 
         <FooterComp />
       </div>
-      <div className="hidden bg-zinc-800 lg:flex lg:flex-col pt-4 justify-center justify-items-center">
+      <div className="hidden bg-slate-900 lg:flex lg:flex-col pt-4 justify-center justify-items-center">
         <div className="flex justify-center ml-10">
           <div className="flex flex-col">
             <ViewBeach beachData={beachData} />

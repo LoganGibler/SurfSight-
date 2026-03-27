@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   getFavoritesByUser,
-  // createFavorite,
   updateFavorite,
   deleteFavorite,
   type FavoriteDto,
@@ -38,7 +37,6 @@ const Favorites: React.FC<Props> = ({
   const [items, setItems] = useState<FavoriteDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
-
   const [editing, setEditing] = useState<EditingRow | null>(null);
   const editingId = useMemo(() => editing?.id ?? null, [editing]);
 
@@ -59,18 +57,11 @@ const Favorites: React.FC<Props> = ({
         if (!abort) setLoading(false);
       }
     })();
-    return () => {
-      abort = true;
-    };
+    return () => { abort = true; };
   }, [userId, reloadKey]);
 
   const startEdit = (f: FavoriteDto) =>
-    setEditing({
-      id: f.id,
-      beachName: f.beachName,
-      latitude: String(f.latitude),
-      longitude: String(f.longitude),
-    });
+    setEditing({ id: f.id, beachName: f.beachName, latitude: String(f.latitude), longitude: String(f.longitude) });
 
   const cancelEdit = () => setEditing(null);
 
@@ -79,9 +70,7 @@ const Favorites: React.FC<Props> = ({
     const latNum = parseNum(editing.latitude);
     const lonNum = parseNum(editing.longitude);
     if (!editing.beachName || latNum === null || lonNum === null) {
-      setErr(
-        "Please provide valid values for beach name, latitude, and longitude."
-      );
+      setErr("Please provide valid values for beach name, latitude, and longitude.");
       return;
     }
     try {
@@ -113,9 +102,7 @@ const Favorites: React.FC<Props> = ({
     if (!searchQuery) return items;
     const s = searchQuery.toLowerCase().trim();
     return items.filter(
-      (f) =>
-        f.beachName.toLowerCase().includes(s) ||
-        `${f.latitude},${f.longitude}`.includes(s)
+      (f) => f.beachName.toLowerCase().includes(s) || `${f.latitude},${f.longitude}`.includes(s)
     );
   }, [items, searchQuery]);
 
@@ -123,72 +110,53 @@ const Favorites: React.FC<Props> = ({
   const list = filtered;
 
   return (
-    <div
-      className={`rounded-2xl sm:ml-12 sm:mr-10 text-white ml-1.5 lg:ml-0 lg:mr-0 shadow-sm px-3 py-2 ${
-        className ?? ""
-      }`}
-    >
-      <h2 className="text-[18px] lg:ml-2 lg:text-[22px] font-bold mb-3">
-        Your Favorites {hasQuery ? `(${list.length})` : ""}
+    <div className={`rounded-2xl sm:ml-12 sm:mr-10 lg:ml-0 lg:mr-0 px-3 py-2 ${className ?? ""}`}>
+      <h2 className="text-[18px] lg:ml-2 lg:text-[20px] font-bold mb-3 text-slate-100">
+        Your Favorites{hasQuery ? <span className="text-sm font-normal text-slate-400 ml-2">({list.length})</span> : null}
       </h2>
 
       {err && (
-        <div className="mb-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+        <div className="mb-3 text-sm text-red-400 bg-red-900/20 border border-red-800/40 rounded-xl px-3 py-2">
           {err}
         </div>
       )}
 
       {loading ? (
-        <div className="text-sm text-stone-500">Loading favorites…</div>
+        <div className="text-sm text-slate-500">Loading favorites…</div>
       ) : list.length === 0 ? (
-        <div className="text-sm text-stone-600">
-          No favorites yet. Add one above!
-        </div>
+        <div className="text-sm text-slate-500">No favorites yet. Add one above!</div>
       ) : (
-        <ul className="space-y-1">
+        <ul className="space-y-1.5">
           {list.map((f) => {
             const isEditing = editingId === f.id;
             return (
               <li
                 key={f.id}
-                className="border bg-stone-100 text-black rounded-2xl px-3 py-2 flex flex-col md:flex-row md:items-center gap-2"
+                className="border border-cyan-900/40 bg-slate-800/50 rounded-2xl px-3 py-2.5 flex flex-col md:flex-row md:items-center gap-2"
               >
                 {!isEditing ? (
                   <div className="flex-1">
-                    <div className="font-medium">{f.beachName}</div>
-                    <div className="text-xs text-stone-600">
-                      {toFixed(f.latitude)}, {toFixed(f.longitude)} — saved{" "}
-                      {new Date(f.createdAt).toLocaleString()}
+                    <div className="font-medium text-slate-100">{f.beachName}</div>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      {toFixed(f.latitude)}, {toFixed(f.longitude)} · saved {new Date(f.createdAt).toLocaleString()}
                     </div>
                   </div>
                 ) : (
                   <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-2">
                     <input
-                      className="border rounded-xl px-3 py-2"
+                      className="border border-cyan-800/50 rounded-xl px-3 py-1.5 bg-slate-800 text-slate-100 text-sm outline-none focus:ring-1 focus:ring-cyan-500"
                       value={editing!.beachName}
-                      onChange={(e) =>
-                        setEditing(
-                          (s) => s && { ...s, beachName: e.target.value }
-                        )
-                      }
+                      onChange={(e) => setEditing((s) => s && { ...s, beachName: e.target.value })}
                     />
                     <input
-                      className="border rounded-xl px-3 py-2"
+                      className="border border-cyan-800/50 rounded-xl px-3 py-1.5 bg-slate-800 text-slate-100 text-sm outline-none focus:ring-1 focus:ring-cyan-500"
                       value={editing!.latitude}
-                      onChange={(e) =>
-                        setEditing(
-                          (s) => s && { ...s, latitude: e.target.value }
-                        )
-                      }
+                      onChange={(e) => setEditing((s) => s && { ...s, latitude: e.target.value })}
                     />
                     <input
-                      className="border rounded-xl px-3 py-2"
+                      className="border border-cyan-800/50 rounded-xl px-3 py-1.5 bg-slate-800 text-slate-100 text-sm outline-none focus:ring-1 focus:ring-cyan-500"
                       value={editing!.longitude}
-                      onChange={(e) =>
-                        setEditing(
-                          (s) => s && { ...s, longitude: e.target.value }
-                        )
-                      }
+                      onChange={(e) => setEditing((s) => s && { ...s, longitude: e.target.value })}
                     />
                   </div>
                 )}
@@ -198,23 +166,21 @@ const Favorites: React.FC<Props> = ({
                     <>
                       {onSelectFavorite && (
                         <button
-                          className="text-xs px-3 py-1 rounded-xl border hover:bg-stone-50 hover:cursor-pointer bg-zinc-800 text-stone-100 hover:text-black hover:border-black"
-                          onClick={() =>
-                            onSelectFavorite(f.latitude, f.longitude)
-                          }
+                          className="text-xs px-3 py-1.5 rounded-xl border border-cyan-700/50 bg-cyan-900/30 text-cyan-300 hover:bg-cyan-800/50 hover:text-white transition-colors cursor-pointer"
+                          onClick={() => onSelectFavorite(f.latitude, f.longitude)}
                           title="Center map here"
                         >
                           View
                         </button>
                       )}
                       <button
-                        className="text-xs px-3 py-1 rounded-xl border hover:bg-stone-50 hover:cursor-pointer bg-zinc-800 text-stone-100 hover:text-black hover:border-black"
+                        className="text-xs px-3 py-1.5 rounded-xl border border-slate-600/50 bg-slate-700/40 text-slate-300 hover:bg-slate-600/50 hover:text-white transition-colors cursor-pointer"
                         onClick={() => startEdit(f)}
                       >
                         Edit
                       </button>
                       <button
-                        className="text-xs px-3 py-1 rounded-xl border border-red-60 hover:bg-red-50 hover:cursor-pointer text-stone-100 bg-zinc-800 hover:text-black hover:border-black"
+                        className="text-xs px-3 py-1.5 rounded-xl border border-red-800/40 bg-red-900/20 text-red-400 hover:bg-red-900/40 hover:text-red-300 transition-colors cursor-pointer"
                         onClick={() => handleDelete(f.id)}
                       >
                         Delete
@@ -223,13 +189,13 @@ const Favorites: React.FC<Props> = ({
                   ) : (
                     <>
                       <button
-                        className="text-xs px-3 py-1 rounded-xl border hover:bg-stone-50"
+                        className="text-xs px-3 py-1.5 rounded-xl border border-green-700/50 bg-green-900/20 text-green-400 hover:bg-green-900/40 transition-colors cursor-pointer"
                         onClick={saveEdit}
                       >
                         Save
                       </button>
                       <button
-                        className="text-xs px-3 py-1 rounded-xl border hover:bg-stone-50"
+                        className="text-xs px-3 py-1.5 rounded-xl border border-slate-600/50 bg-slate-700/40 text-slate-300 hover:bg-slate-600/50 transition-colors cursor-pointer"
                         onClick={cancelEdit}
                       >
                         Cancel
